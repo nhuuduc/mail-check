@@ -122,6 +122,7 @@ hoặc chỉ cần URL: https://api.icmail.pro/api/free/v4/getcode?id=abc@icloud
 </div>
 
 <script>
+
 (function(){
   var JINA = 'https://r.jina.ai/';
   var rows = [], running = false, abortFlag = false, filter = 'all';
@@ -149,14 +150,18 @@ hoặc chỉ cần URL: https://api.icmail.pro/api/free/v4/getcode?id=abc@icloud
     var um = raw.match(/https?:\/\/[^\s|]+/i);
     var url = um ? um[0].replace(/[.,;)\]]+$/, '') : '';
     var body = url ? raw.replace(url, ' ') : raw;
-    var parts = body.split(/\s*\|\s*|\s+-{2,}\s*|\t+|\s{2,}/).map(function(s){ return s.trim(); }).filter(Boolean);
-    var email = '', pass = '', rec = '';
+    body = body.replace(/\s*-{2,}\s*/g, '|').replace(/[\u00a0]/g, ' ');
+    var parts = body.split(/\t+|\|+|\s{2,}/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var email = '';
     for(var i=0;i<parts.length;i++){
-      if(/^[^\s@|]+@[^\s@|]+\.[A-Za-z]{2,}$/.test(parts[i])){ email = parts[i]; break; }
+      var p = parts[i];
+      if(/^[^\s@|]+@[^\s@|]+\.[A-Za-z]{2,}$/.test(p)){ email = p; parts.splice(i,1); break; }
     }
-    var rest = parts.filter(function(p){ return p !== email; });
-    pass = rest[0] || ''; rec = rest[1] || '';
-    if(!email && url) email = emailFromUrl(url);
+    if(!email && url){
+      email = emailFromUrl(url);
+      parts = parts.filter(function(p){ return !/@.*@/.test(p); });
+    }
+    var pass = parts[0] || '', rec = parts[1] || '';
     return { raw: raw, url: url, email: email, pass: pass, rec: rec };
   }
   function stripPrefix(em){
@@ -200,7 +205,8 @@ hoặc chỉ cần URL: https://api.icmail.pro/api/free/v4/getcode?id=abc@icloud
     var kind = kindOf(url);
     if(p.plat){
       var n = String(p.plat.name || '');
-      if(/Timeout/i.test(n)) return { st: 'TIMEOUT', cls: 'b-bad', det: 'quá thời gian chờ (host không phản hồi hoặc bị chặn)' };
+      var cause = p.plat.cause && p.plat.cause.name ? String(p.plat.cause.name) : '';
+      if(/Timeout/i.test(n) || /Timeout/i.test(cause)) return { st: 'TIMEOUT', cls: 'b-bad', det: 'quá thời gian chờ (host không phản hồi hoặc bị chặn)' };
       if(/AbuseAlleviation/i.test(n)) return { st: 'LOI', cls: 'b-mut', det: 'bị chặn: địa chỉ không công khai' };
       return { st: 'LOI', cls: 'b-mut', det: tr(p.plat.readableMessage || p.plat.message || n).slice(0, 140) };
     }
@@ -402,6 +408,7 @@ hoặc chỉ cần URL: https://api.icmail.pro/api/free/v4/getcode?id=abc@icloud
   };
   render();
 })();
+
 </script>
 </body>
 </html>
