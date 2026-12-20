@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiểm tra link lấy mã mail</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--line:#262b36;--tx:#e7eaf0;--mut:#8b94a7;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--info:#38bdf8;--mag:#d946ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:19px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+textarea{width:100%;min-height:150px;resize:vertical;background:#0b0d12;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:10px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;outline:none}
+textarea:focus{border-color:#3b82f6}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+button{cursor:pointer;border:1px solid var(--line);background:#1e232d;color:var(--tx);border-radius:9px;padding:8px 13px;font-size:13px;font-weight:600}
+button:hover{background:#262c38}
+button.primary{background:#2563eb;border-color:#2563eb}
+button.primary:hover{background:#1d4ed8}
+button:disabled{opacity:.5;cursor:not-allowed}
+label.chk{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:12.5px}
+select{background:#1e232d;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 8px;font-size:13px}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.chip{border:1px solid var(--line);background:#14171e;border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--mut)}
+.chip b{color:var(--tx)}
+.bar{height:5px;background:#1b1f28;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .2s}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;position:sticky;top:0;background:var(--card)}
+td.em{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;color:#cdd6e6}
+td.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.12em;color:#fff;white-space:nowrap}
+.badge{display:inline-block;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-ok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)}
+.b-code{background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)}
+.b-warn{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
+.b-bad{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.35)}
+.b-mag{background:rgba(217,70,239,.15);color:#e879f9;border:1px solid rgba(217,70,239,.35)}
+.b-mut{background:rgba(139,148,167,.15);color:#a8b1c2;border:1px solid rgba(139,148,167,.3)}
+.det{color:var(--mut);font-size:12px;word-break:break-word}
+.mini{font-size:12px;padding:5px 9px;border-radius:7px}
+.idx{color:#5b6478;font-size:12px;font-variant-numeric:tabular-nums}
+.foot{color:var(--mut);font-size:12px;margin-top:18px;line-height:1.7}
+.copied{color:#4ade80}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #465;border-top-color:#7dd3fc;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 8px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+.tab.on{background:#1e2634;color:#fff;border-color:#3b82f6}
+.hide{display:none}
+@media(max-width:640px){th:nth-child(5),td:nth-child(5){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kiểm tra link lấy mã mail</h1>
+  <div class="sub">Dán mỗi dòng một tài khoản — kết quả hiện ngay bên cạnh từng dòng. Trang chạy hoàn toàn trong trình duyệt của bạn, không lưu gì lên máy chủ.</div>
+
+  <div class="card">
+    <textarea id="inp" spellcheck="false" placeholder="proxy-newish-5k@icloud.com|EBtv1z!NO7L4oxRK|RQHJ3NZHM2VYVDAK6JHCYBESO5WFMY5C|http://154.21.194.4:28012/api/plus/v4/getcode?id=proxy-newish-5k@icloud.com
+hoặc5k@icloud.com----EBtv1z!NO7L4oxRK----RQHJ3NZHM2VYVDAK6JHCYBESO5WFMY5C----http://154.21.194.4:28012/api/plus/v4/getcode?id=proxy-newish-5k@icloud.com
+hoặc chỉ cần URL: https://api.icmail.pro/api/free/v4/getcode?id=abc@icloud.com"></textarea>
+    <div class="row">
+      <button class="primary" id="run">Kiểm tra</button>
+      <button id="stop" disabled>Dừng</button>
+      <button id="clear">Xoá hết</button>
+      <label class="chk">Tốc độ
+        <select id="speed">
+          <option value="3200" selected>Chuẩn (~19 link/phút)</option>
+          <option value="1100">Nhanh (dễ bị giới hạn)</option>
+        </select>
+      </label>
+      <label class="chk">Timeout
+        <select id="to">
+          <option value="20000">20s</option>
+          <option value="30000" selected>30s</option>
+          <option value="45000">45s</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="strip" checked> Bỏ tiền tố <code>proxy-…-</code> ở email</label>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="sum" id="sum"></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-f="all">Tất cả</button>
+    <button class="tab" data-f="good">Có mã / OK</button>
+    <button class="tab" data-f="wait">Chờ mã</button>
+    <button class="tab" data-f="err">Lỗi (403/404/timeout)</button>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr>
+        <th style="width:38px">#</th>
+        <th>Tài khoản</th>
+        <th style="width:110px">Trạng thái</th>
+        <th style="width:110px">Mã</th>
+        <th>Chi tiết</th>
+        <th style="width:96px">Kết quả</th>
+      </tr></thead>
+      <tbody id="tb"><tr><td colspan="6" class="det" style="padding:18px">Chưa có dữ liệu — dán danh sách rồi bấm <b>Kiểm tra</b>.</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="row" style="margin-top:12px">
+    <button id="copyGood">Copy dòng tốt</button>
+    <button id="copyAll">Copy tất cả</button>
+    <button id="dlTxt">Tải .txt</button>
+    <button id="dlCsv">Tải .csv</button>
+    <span id="msg" class="det"></span>
+  </div>
+
+  <div class="foot">
+    <b>Quy ước trạng thái:</b> <span class="badge b-code">CÓ MÃ</span> link sống và đã có mã · <span class="badge b-warn">CHỜ MÃ</span> key đúng, hộp thư chưa có mã · <span class="badge b-ok">OK</span> key đúng, chưa có mã/thư · <span class="badge b-mag">403</span> API key sai hoặc hết hạn · <span class="badge b-bad">404</span> không có endpoint/hộp thư · <span class="badge b-bad">TIMEOUT</span> quá thời gian chờ · <span class="badge b-mut">LỖI</span> lỗi khác.<br>
+    Đầu ra mỗi dòng: <code>email|mật khẩu|mã khôi phục|link</code> — bấm <b>Kết quả</b> để copy riêng dòng đó.<br>
+    Trang đọc dữ liệu qua một dịch vụ đọc công khai (r.jina.ai) vì các API mail không cho trình duyệt gọi trực tiếp; vì vậy tốc độ bị giới hạn khoảng 20 lượt/phút. Một số host nội bộ/không công khai sẽ không đọc được qua dịch vụ này — khi đó báo TIMEOUT.
+  </div>
+</div>
+
+<script>
+(function(){
+  var JINA = 'https://r.jina.ai/';
+  var rows = [], running = false, abortFlag = false, filter = 'all';
+  var $ = function(id){ return document.getElementById(id); };
+
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+  function emailFromUrl(url){
+    try{
+      var u = new URL(url);
+      var k = u.searchParams.get('key');
+      if(k){
+        var m = k.match(/^mail_(.+)_[0-9a-fA-F]{32}$/);
+        if(m) return decodeURIComponent(m[1]);
+        var m2 = k.match(/^mail_(.+)$/);
+        if(m2) return decodeURIComponent(m2[1]);
+      }
+      var id = u.searchParams.get('id');
+      if(id) return decodeURIComponent(id);
+    }catch(e){}
+    return '';
+  }
+  function parseLine(line){
+    var raw = String(line).trim();
+    if(!raw) return null;
+    var um = raw.match(/https?:\/\/[^\s|]+/i);
+    var url = um ? um[0].replace(/[.,;)\]]+$/, '') : '';
+    var body = url ? raw.replace(url, ' ') : raw;
+    var parts = body.split(/\s*\|\s*|\s+-{2,}\s*|\t+|\s{2,}/).map(function(s){ return s.trim(); }).filter(Boolean);
+    var email = '', pass = '', rec = '';
+    for(var i=0;i<parts.length;i++){
+      if(/^[^\s@|]+@[^\s@|]+\.[A-Za-z]{2,}$/.test(parts[i])){ email = parts[i]; break; }
+    }
+    var rest = parts.filter(function(p){ return p !== email; });
+    pass = rest[0] || ''; rec = rest[1] || '';
+    if(!email && url) email = emailFromUrl(url);
+    return { raw: raw, url: url, email: email, pass: pass, rec: rec };
+  }
+  function stripPrefix(em){
+    if(!$('strip').checked) return em;
+    var m = em.match(/^proxy-[^-@]+-(.+)$/i);
+    return m ? m[1] : em;
+  }
+  function outLine(r){
+    return [stripPrefix(r.email), r.pass, r.rec, r.url].join('|');
+  }
+  function kindOf(url){
+    if(/veilimage|\/api\/v1\/code/i.test(url)) return 'veil';
+    if(/icmail|free\/v4\/getcode|plus\/v4\/getcode/i.test(url)) return 'icmail';
+    return 'other';
+  }
+  function tr(s){
+    if(!s) return '';
+    var t = String(s);
+    if(/无效的\s*API\s*Key/i.test(t)) return 'API Key không hợp lệ';
+    if(/api\s*key\s*(is\s*)?(invalid|required)/i.test(t)) return 'API Key không hợp lệ';
+    if(/^invalid$/i.test(t.trim())) return 'invalid';
+    if(/404 page not found/i.test(t)) return 'không có endpoint';
+    return t;
+  }
+  function parseJina(text){
+    var t = String(text || '').trim();
+    var plat = null;
+    if(t.charAt(0) === '{'){
+      try{ var j = JSON.parse(t); if(j && typeof j.name === 'string' && /Error$/.test(j.name)) plat = j; }catch(e){}
+    }
+    var wm = t.match(/Warning:\s*Target URL returned error (\d{3})/i);
+    var http = wm ? parseInt(wm[1], 10) : 200;
+    var mk = 'Markdown Content:';
+    var i = t.indexOf(mk), body;
+    if(i >= 0) body = t.slice(i + mk.length).trim();
+    else if(/^Title:/.test(t)) body = '';
+    else body = t;
+    return { plat: plat, http: http, body: body };
+  }
+  function classify(url, p){
+    var kind = kindOf(url);
+    if(p.plat){
+      var n = String(p.plat.name || '');
+      if(/Timeout/i.test(n)) return { st: 'TIMEOUT', cls: 'b-bad', det: 'quá thời gian chờ (host không phản hồi hoặc bị chặn)' };
+      if(/AbuseAlleviation/i.test(n)) return { st: 'LOI', cls: 'b-mut', det: 'bị chặn: địa chỉ không công khai' };
+      return { st: 'LOI', cls: 'b-mut', det: tr(p.plat.readableMessage || p.plat.message || n).slice(0, 140) };
+    }
+    var j = null;
+    if(/^\s*\{/.test(p.body)){ try{ j = JSON.parse(p.body); }catch(e){} }
+    var code = '';
+    if(kind === 'icmail'){
+      if(j){
+        if(j.ok === true){
+          code = String(j.code || '');
+          if(code) return { st: 'CÓ MÃ', cls: 'b-code', det: 'status=' + (j.status || 'received') + (j.subject ? ' · ' + j.subject : ''), code: code };
+          return { st: 'CHỜ MÃ', cls: 'b-warn', det: 'status=' + (j.status || 'waiting') };
+        }
+        var err = tr(j.error || j.message || '');
+        if(p.http >= 400) return { st: String(p.http), cls: p.http === 403 ? 'b-mag' : 'b-bad', det: err || ('HTTP ' + p.http) };
+        return { st: 'LỖI', cls: 'b-mut', det: err || 'phản hồi không hợp lệ' };
+      }
+      return { st: p.http >= 400 ? String(p.http) : 'LỖI', cls: p.http === 403 ? 'b-mag' : (p.http >= 400 ? 'b-bad' : 'b-mut'), det: tr(p.body).slice(0, 120) || ('HTTP ' + p.http) };
+    }
+    if(kind === 'veil'){
+      if(j){
+        if(j.success === true){
+          code = String(j.code || '');
+          if(code) return { st: 'CÓ MÃ', cls: 'b-code', det: tr(j.subject || '') || 'có mã', code: code };
+          return { st: 'OK', cls: 'b-ok', det: 'chưa có mã' + (j.email ? ' · ' + j.email : '') };
+        }
+        if(j.error){
+          var e2 = tr(j.error);
+          var httpErr = p.http >= 400 ? p.http : (/API Key/i.test(e2) ? 403 : 0);
+          return { st: httpErr ? String(httpErr) : 'LỖI', cls: httpErr === 403 ? 'b-mag' : 'b-mut', det: e2 };
+        }
+        if(j.email) return { st: 'OK', cls: 'b-ok', det: 'key đúng, chưa có thư · ' + j.email };
+      }
+      return { st: p.http >= 400 ? String(p.http) : 'LỖI', cls: p.http === 403 ? 'b-mag' : (p.http >= 400 ? 'b-bad' : 'b-mut'), det: tr(p.body).slice(0, 120) || ('HTTP ' + p.http) };
+    }
+    var low = String(p.body || '').toLowerCase().trim();
+    if(p.http >= 200 && p.http < 300 && low !== 'invalid' && low.indexOf('404 page not found') < 0 && low !== '')
+      return { st: 'OK', cls: 'b-ok', det: String(p.body).slice(0, 120) };
+    return { st: String(p.http || 'LỖI'), cls: p.http >= 400 ? 'b-bad' : 'b-mut', det: tr(p.body).slice(0, 120) || ('HTTP ' + p.http) };
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  async function checkRow(r){
+    r.state = 'run';
+    render();
+    var timeout = parseInt($('to').value, 10);
+    for(var attempt = 0; attempt < 4; attempt++){
+      if(abortFlag){ r.state = 'skip'; render(); return; }
+      var ctrl = new AbortController();
+      var tm = setTimeout(function(){ ctrl.abort(); }, timeout + 8000);
+      try{
+        var res = await fetch(JINA + r.url, { signal: ctrl.signal, headers: { 'Accept': 'text/plain' }, cache: 'no-store' });
+        clearTimeout(tm);
+        if(res.status === 429 || res.status === 402 || res.status === 503){ await sleep(6000 + attempt * 3000); continue; }
+        if(res.status >= 500){ if(attempt < 2){ await sleep(2000); continue; } }
+        var text = await res.text();
+        if(!text || !text.trim()){ if(attempt < 2){ await sleep(1500); continue; } r.state = 'LOI'; r.cls = 'b-mut'; r.det = 'phản hồi rỗng'; render(); return; }
+        var out = classify(r.url, parseJina(text));
+        r.state = out.st; r.cls = out.cls; r.det = out.det; r.code = out.code || '';
+        render(); return;
+      }catch(e){
+        clearTimeout(tm);
+        var ab = e && (e.name === 'AbortError');
+        if(attempt < 2){ await sleep(1200); continue; }
+        r.state = ab ? 'TIMEOUT' : 'LỖI'; r.cls = ab ? 'b-bad' : 'b-mut';
+        r.det = ab ? 'quá thời gian chờ' : tr(e && e.message ? e.message : 'lỗi mạng').slice(0, 120);
+        render(); return;
+      }
+    }
+    r.state = 'LỖI'; r.cls = 'b-mut'; r.det = 'bị giới hạn tần suất, thử lại sau'; render();
+  }
+
+  function counts(){
+    var c = { total: rows.length, code: 0, wait: 0, ok: 0, e403: 0, e404: 0, to: 0, loi: 0, done: 0 };
+    rows.forEach(function(r){
+      if(r.state === 'CÓ MÃ') c.code++; else if(r.state === 'CHỜ MÃ') c.wait++; else if(r.state === 'OK') c.ok++;
+      else if(r.state === '403') c.e403++; else if(r.state === '404') c.e404++; else if(r.state === 'TIMEOUT') c.to++;
+      else if(r.state && r.state !== 'run' && r.state !== 'pending' && r.state !== 'skip') c.loi++;
+      if(r.state && r.state !== 'pending' && r.state !== 'run' && r.state !== 'skip') c.done++;
+    });
+    return c;
+  }
+  function isGood(r){ return r.state === 'CÓ MÃ' || r.state === 'OK'; }
+  function isErr(r){ return r.state === '403' || r.state === '404' || r.state === 'TIMEOUT' || r.state === 'LỖI'; }
+
+  function render(){
+    var c = counts();
+    $('sum').innerHTML =
+      '<span class="chip">Tổng <b>' + c.total + '</b></span>' +
+      '<span class="chip">Đã xong <b>' + c.done + '/' + c.total + '</b></span>' +
+      '<span class="chip"><span class="badge b-code">CÓ MÃ</span> <b>' + c.code + '</b></span>' +
+      '<span class="chip"><span class="badge b-warn">CHỜ MÃ</span> <b>' + c.wait + '</b></span>' +
+      '<span class="chip"><span class="badge b-ok">OK</span> <b>' + c.ok + '</b></span>' +
+      '<span class="chip"><span class="badge b-mag">403</span> <b>' + c.e403 + '</b></span>' +
+      '<span class="chip"><span class="badge b-bad">404</span> <b>' + c.e404 + '</b></span>' +
+      '<span class="chip"><span class="badge b-bad">TIMEOUT</span> <b>' + c.to + '</b></span>' +
+      '<span class="chip"><span class="badge b-mut">LỖI</span> <b>' + c.loi + '</b></span>';
+    $('prog').style.width = (c.total ? Math.round(c.done / c.total * 100) : 0) + '%';
+
+    var tb = $('tb'), html = '';
+    var shown = rows.filter(function(r){
+      if(filter === 'good') return isGood(r);
+      if(filter === 'wait') return r.state === 'CHỜ MÃ';
+      if(filter === 'err') return isErr(r);
+      return true;
+    });
+    if(!shown.length){ tb.innerHTML = '<tr><td colspan="6" class="det" style="padding:18px">Không có dòng nào ở mục này.</td></tr>'; return; }
+    shown.forEach(function(r){
+      var st = r.state === 'pending' ? '<span class="badge b-mut">chờ</span>'
+             : r.state === 'run' ? '<span class="badge b-mut"><span class="spin"></span></span>'
+             : r.state === 'skip' ? '<span class="badge b-mut">bỏ qua</span>'
+             : '<span class="badge ' + (r.cls || 'b-mut') + '">' + esc(r.state) + '</span>';
+      html += '<tr>'
+        + '<td class="idx">' + r.idx + '</td>'
+        + '<td class="em">' + esc(r.email || '(không rõ email)') + '<div class="det">' + esc(r.url).slice(0, 90) + '</div></td>'
+        + '<td>' + st + '</td>'
+        + '<td class="code">' + esc(r.code || '') + '</td>'
+        + '<td class="det">' + esc(r.det || '') + '</td>'
+        + '<td><button class="mini" data-copy="' + r.idx + '">Kết quả</button></td>'
+        + '</tr>';
+    });
+    tb.innerHTML = html;
+    Array.prototype.forEach.call(tb.querySelectorAll('button[data-copy]'), function(b){
+      b.onclick = function(){
+        var i = parseInt(b.getAttribute('data-copy'), 10);
+        var r = rows.filter(function(x){ return x.idx === i; })[0];
+        copyText(outLine(r)); b.textContent = 'Đã copy'; b.classList.add('copied');
+        setTimeout(function(){ b.textContent = 'Kết quả'; b.classList.remove('copied'); }, 1400);
+      };
+    });
+  }
+
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(function(){ fallbackCopy(t); });
+    fallbackCopy(t);
+  }
+  function fallbackCopy(t){
+    var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta);
+  }
+  function note(t){ $('msg').textContent = t; setTimeout(function(){ if($('msg').textContent === t) $('msg').textContent = ''; }, 2500); }
+
+  $('run').onclick = async function(){
+    if(running) return;
+    var lines = $('inp').value.split(/\r?\n/);
+    var parsed = lines.map(parseLine).filter(Boolean);
+    if(!parsed.length){ note('Chưa có dòng nào để kiểm tra.'); return; }
+    rows = parsed.map(function(p, i){ p.idx = i + 1; p.state = 'pending'; p.cls = ''; p.code = ''; p.det = ''; return p; });
+    running = true; abortFlag = false;
+    $('run').disabled = true; $('stop').disabled = false;
+    render();
+    var gap = parseInt($('speed').value, 10);
+    for(var i = 0; i < rows.length; i++){
+      if(abortFlag) break;
+      if(!rows[i].url){ rows[i].state = 'LỖI'; rows[i].cls = 'b-mut'; rows[i].det = 'không tìm thấy URL trong dòng'; render(); continue; }
+      await checkRow(rows[i]);
+      if(i < rows.length - 1) await sleep(gap);
+    }
+    running = false; $('run').disabled = false; $('stop').disabled = true;
+    var c = counts();
+    note('Xong ' + c.done + ' dòng · có mã ' + c.code + ' · 403 ' + c.e403 + ' · 404 ' + c.e404 + ' · timeout ' + c.to);
+  };
+  $('stop').onclick = function(){ abortFlag = true; note('Đang dừng sau dòng hiện tại…'); };
+  $('clear').onclick = function(){ if(running) return; $('inp').value = ''; rows = []; render(); note(''); };
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function(t){
+    t.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs .tab'), function(x){ x.classList.remove('on'); });
+      t.classList.add('on'); filter = t.getAttribute('data-f'); render();
+    };
+  });
+  $('copyGood').onclick = function(){
+    var t = rows.filter(isGood).map(outLine).join('\n');
+    if(!t){ note('Chưa có dòng tốt nào.'); return; }
+    copyText(t); note('Đã copy ' + rows.filter(isGood).length + ' dòng tốt.');
+  };
+  $('copyAll').onclick = function(){
+    if(!rows.length){ note('Chưa có dữ liệu.'); return; }
+    copyText(rows.map(outLine).join('\n')); note('Đã copy ' + rows.length + ' dòng.');
+  };
+  function download(name, text){
+    var b = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  $('dlTxt').onclick = function(){
+    if(!rows.length){ note('Chưa có dữ liệu.'); return; }
+    download('ket-qua-link.txt', rows.map(outLine).join('\n'));
+  };
+  $('dlCsv').onclick = function(){
+    if(!rows.length){ note('Chưa có dữ liệu.'); return; }
+    var head = 'stt,email,mat_khau,ma_khoi_phuc,url,trang_thai,ma,chi_tiet\n';
+    var body = rows.map(function(r){
+      return [r.idx, r.email, r.pass, r.rec, r.url, r.state || '', r.code || '', r.det || ''].map(function(v){
+        return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      }).join(',');
+    }).join('\n');
+    download('ket-qua-link.csv', '\ufeff' + head + body);
+  };
+  render();
+})();
+</script>
+</body>
+</html>
